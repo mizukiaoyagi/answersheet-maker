@@ -60,7 +60,7 @@ body {
 .topbar h1 {
   margin: 0;
   font-size: var(--fs-title);
-  flex: 1 1 auto;
+  flex: 0 1 auto;
 }
 .main {
   flex: 1;
