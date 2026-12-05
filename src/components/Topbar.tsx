@@ -1,5 +1,6 @@
 import { Button, Group, Menu } from '@mantine/core';
 import { useEffect, useState } from 'react';
+import { DataNotice } from './DataNotice';
 import { downloadXlsx } from '../lib/export/excel';
 import type { Mode } from '../lib/layout';
 import { downloadPdf } from '../lib/export/pdfExport';
@@ -55,7 +56,8 @@ export function Topbar({
   return (
     <header className={`topbar no-print${scrolled ? ' scrolled' : ''}`}>
       <h1>解答用紙メーカー</h1>
-      <Group gap="xs">
+      <DataNotice />
+      <Group gap="xs" ml="auto">
         <Button variant="default" onClick={onTogglePreview} aria-pressed={previewOpen}>
           {previewOpen ? 'プレビューを閉じる' : 'プレビューを開く'}
         </Button>

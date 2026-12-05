@@ -32,7 +32,7 @@ export const MetaForm = memo(function MetaForm({
       <Group grow align="flex-start" mb="xs">
         <TextInput
           label="タイトル"
-          placeholder="例：物理 中間考査"
+          placeholder="物理 中間考査"
           value={meta.title}
           onChange={(e) => onChange({ title: e.currentTarget.value })}
         />
