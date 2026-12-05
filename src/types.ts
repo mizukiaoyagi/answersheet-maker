@@ -1,4 +1,4 @@
-import type { Orientation, PaperSize, Writing } from './constants';
+import type { Orientation, PaperSize, Writing } from './lib/constants';
 
 export type AnswerType = 'symbol' | 'word' | 'essay';
 

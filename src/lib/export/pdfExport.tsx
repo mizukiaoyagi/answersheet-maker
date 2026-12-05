@@ -1,11 +1,11 @@
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { Sheet } from '../components/Sheet';
-import { paperDims } from './constants';
+import { Sheet } from '../../components/sheet/Sheet';
+import { paperDims } from '../constants';
 import { safeFileName, saveBlob } from './download';
-import { buildLayout, type Mode, type PageLayout } from './layout';
+import { buildLayout, type Mode, type PageLayout } from '../layout';
 import { buildPdf, deflate, rgbaToRgb, type PdfPage } from './pdf';
-import type { Question, TestMeta } from './types';
+import type { Question, TestMeta } from '../../types';
 
 /** 画像にするときの細かさ（1インチあたりの画素数）。印刷・スキャンに十分な細かさ */
 const DPI = 300;

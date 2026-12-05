@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { COEF } from './constants';
 import { buildLayout, gridCells, maxCellsPerRow, plainLength, sizedBox, type LCell } from './layout';
-import { sampleState } from './sample';
-import { DEFAULT_META, type AnswerType, type Question } from './types';
+import { sampleState } from '../state/sample';
+import { DEFAULT_META, type AnswerType, type Question } from '../types';
 
 const q = (answer: string, grid?: number, type: AnswerType = 'word', sub = '1'): Question => ({
   id: `g${sub}`,

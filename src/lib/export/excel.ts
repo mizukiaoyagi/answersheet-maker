@@ -1,8 +1,8 @@
 import ExcelJS from 'exceljs';
-import { FONT, pageMargins, PAPERS } from './constants';
+import { FONT, pageMargins, PAPERS } from '../constants';
 import { safeFileName, saveBlob } from './download';
-import { buildLayout, cellRuns, type LCell, type Layout, type Mode } from './layout';
-import type { Question, TestMeta } from './types';
+import { buildLayout, cellRuns, type LCell, type Layout, type Mode } from '../layout';
+import type { Question, TestMeta } from '../../types';
 
 const PT_PER_MM = 72 / 25.4;
 const PX_PER_MM = 96 / 25.4;

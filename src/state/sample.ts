@@ -1,6 +1,6 @@
-import { newId } from './id';
-import { suggestType } from './layout';
-import type { AppState, BoxSize, Question } from './types';
+import { newId } from '../lib/id';
+import { suggestType } from '../lib/layout';
+import type { AppState, BoxSize, Question } from '../types';
 
 type Row = [major: string, sub: string, answer: string, points: number, grid?: boolean, size?: BoxSize];
 

@@ -3,8 +3,8 @@ import { useElementSize } from '@mantine/hooks';
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { paperDims } from '../lib/constants';
 import { buildLayout, type Mode } from '../lib/layout';
-import type { Question, TestMeta } from '../lib/types';
-import { Sheet } from './Sheet';
+import type { Question, TestMeta } from '../types';
+import { Sheet } from './sheet/Sheet';
 
 const MM_TO_PX = 96 / 25.4;
 /** 用紙と用紙の間隔（表示上） */

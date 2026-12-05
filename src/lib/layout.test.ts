@@ -11,8 +11,8 @@ import {
   suggestType,
   totalPoints,
 } from './layout';
-import { sampleState } from './sample';
-import { DEFAULT_META, type Question } from './types';
+import { sampleState } from '../state/sample';
+import { DEFAULT_META, type Question } from '../types';
 
 const q = (major: string, sub: string, answer: string, points = 5): Question => ({
   id: `${major}-${sub}`,

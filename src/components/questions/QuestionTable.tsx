@@ -1,8 +1,8 @@
 import { Alert, Button, Group, Menu, Text } from '@mantine/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { totalPoints } from '../lib/layout';
-import { SAMPLE_LIST, type SampleKind } from '../lib/sample';
-import type { Question } from '../lib/types';
+import { totalPoints } from '../../lib/layout';
+import { SAMPLE_LIST, type SampleKind } from '../../state/sample';
+import type { Question } from '../../types';
 import { QuestionRow } from './QuestionRow';
 
 /** 矢印キーで行き来する欄（QuestionRow の data-nav と同じ名前）。左右はこの順に動く */

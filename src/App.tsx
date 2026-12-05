@@ -1,14 +1,14 @@
 import { useMediaQuery } from '@mantine/hooks';
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { MetaForm } from './components/MetaForm';
+import { MetaForm } from './components/meta/MetaForm';
 import { Preview } from './components/Preview';
-import { QuestionTable } from './components/QuestionTable';
-import { TopBar } from './components/TopBar';
-import { useAppState } from './hooks/useAppState';
+import { QuestionTable } from './components/questions/QuestionTable';
+import { Topbar } from './components/Topbar';
+import { useAppState } from './state/useAppState';
 import { paperDims } from './lib/constants';
 import type { Mode } from './lib/layout';
-import { loadPaneLayout, RATIO_MAX, RATIO_MIN, savePaneLayout } from './lib/storage';
+import { loadPaneLayout, RATIO_MAX, RATIO_MIN, savePaneLayout } from './state/storage';
 
 /**
  * 入力とプレビューを左右に並べられる、画面の幅（px）。パソコンの画面ならふつうは並ぶ。
@@ -83,7 +83,7 @@ export function App() {
       {/* 印刷時の用紙サイズと向き */}
       <style>{`@page { size: ${paper.w}mm ${paper.h}mm; margin: 0; }`}</style>
 
-      <TopBar meta={meta} questions={questions} previewOpen={open} onTogglePreview={() => setOpen(!open)} />
+      <Topbar meta={meta} questions={questions} previewOpen={open} onTogglePreview={() => setOpen(!open)} />
 
       <div
         ref={mainRef}

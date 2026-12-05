@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { emptyState, initialState, moveQuestion, nextQuestion } from '../lib/questions';
 import { suggestType } from '../lib/layout';
-import { sampleState, type SampleKind } from '../lib/sample';
-import { clearState, loadState, saveState } from '../lib/storage';
-import type { AppState, Question, TestMeta } from '../lib/types';
+import { sampleState, type SampleKind } from './sample';
+import { clearState, loadState, saveState } from './storage';
+import type { AppState, Question, TestMeta } from '../types';
 
 /** 入力が止まってから保存するまでの時間 */
 const SAVE_DELAY_MS = 300;
