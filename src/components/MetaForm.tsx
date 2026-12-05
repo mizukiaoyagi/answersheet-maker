@@ -11,7 +11,7 @@ const CHECK_PROPS = { variant: 'outline', size: 'sm' } as const;
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <Text size="sm" fw={500} mb={4}>
+      <Text className="field-label" mb={4}>
         {label}
       </Text>
       {children}

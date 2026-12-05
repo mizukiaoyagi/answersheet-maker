@@ -25,6 +25,12 @@ const theme = createTheme({
   colors: { brand },
   primaryColor: 'brand',
   primaryShade: { light: 8, dark: 8 },
+  defaultRadius: 'md',
+  black: '#212529',
+  // 余白は 4 の倍数の段階にそろえる（4・8・12・16・24px）
+  spacing: { xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px' },
+  fontSizes: { xs: '14px', sm: '14px', md: '16px', lg: '16px', xl: '16px' },
+  headings: { fontWeight: '700' },
 });
 
 createRoot(document.getElementById('root')!).render(

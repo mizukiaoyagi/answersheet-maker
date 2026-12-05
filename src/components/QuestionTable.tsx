@@ -203,7 +203,7 @@ export function QuestionTable({
   return (
     <div className="panel">
       <Group justify="space-between" mb="xs">
-        <Text fw={700}>設問</Text>
+        <Text className="heading">設問</Text>
         <Group gap="xs">
           <Menu position="bottom-end" withinPortal>
             <Menu.Target>
@@ -291,7 +291,7 @@ export function QuestionTable({
       >
         ＋ 設問を追加
       </Button>
-      <Text mt="sm" ta="right" fw={700} c={scoreOk ? undefined : 'orange.9'}>
+      <Text className="score-total" mt="sm" ta="right" c={scoreOk ? undefined : 'orange.9'}>
         配点合計：{total}点 ／ 満点 {fullScore}点
       </Text>
       {!scoreOk && (
