@@ -216,6 +216,7 @@ body {
   min-width: 620px;
 }
 .q-table th {
+  padding: 4px 1px;
   white-space: nowrap;
   font-size: var(--fs-note);
   background: var(--c-table-head);
@@ -445,4 +446,10 @@ body {
 /* チェックボックスと文字の間隔 */
 .app .mantine-Checkbox-label {
   padding-inline-start: 8px !important;
+}
+
+/* 表の上の操作ボタンは、14px にする */
+.table-actions .mantine-Button-root,
+.table-actions .mantine-Button-label {
+  font-size: var(--fs-note) !important;
 }

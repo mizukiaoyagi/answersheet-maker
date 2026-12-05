@@ -204,7 +204,7 @@ export function QuestionTable({
     <div className="panel">
       <Group justify="space-between" mb="xs">
         <Text className="heading">設問</Text>
-        <Group gap="xs">
+        <Group gap="xs" className="table-actions">
           <Menu position="bottom-end" withinPortal>
             <Menu.Target>
               <Button size="xs" variant="default">
