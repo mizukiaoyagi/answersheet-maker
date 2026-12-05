@@ -5,7 +5,6 @@ import { MantineProvider, createTheme, type MantineColorsTuple } from '@mantine/
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { FONT } from './lib/constants';
 
 // 主役の色は、落ち着いた青（shade 8 = #2563A8）。色の数を絞って、落ち着いた公式な印象にする
 const brand: MantineColorsTuple = [
@@ -22,7 +21,9 @@ const brand: MantineColorsTuple = [
 ];
 
 const theme = createTheme({
-  fontFamily: FONT.CSS_FAMILY,
+  // 画面のフォント（用紙のプレビューは、Sheet が FONT.CSS_FAMILY を別に指定している）
+  fontFamily:
+    '"Yu Gothic UI","游ゴシック","Hiragino Sans","ヒラギノ角ゴ ProN","Meiryo","メイリオ",sans-serif',
   colors: { brand },
   primaryColor: 'brand',
   primaryShade: { light: 8, dark: 8 },
