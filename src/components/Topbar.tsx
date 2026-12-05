@@ -1,12 +1,12 @@
 import { Button, Group, Menu } from '@mantine/core';
 import { useEffect, useState } from 'react';
-import { downloadXlsx } from '../lib/excel';
+import { downloadXlsx } from '../lib/export/excel';
 import type { Mode } from '../lib/layout';
-import { downloadPdf } from '../lib/pdfExport';
-import type { Question, TestMeta } from '../lib/types';
+import { downloadPdf } from '../lib/export/pdfExport';
+import type { Question, TestMeta } from '../types';
 
 /** 上部バー: ツール名、Excel 保存、PDF 保存、印刷 */
-export function TopBar({
+export function Topbar({
   meta,
   questions,
   previewOpen,

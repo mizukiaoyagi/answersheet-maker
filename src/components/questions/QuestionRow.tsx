@@ -1,7 +1,7 @@
 import { ActionIcon, Button, Checkbox, Group, NumberInput, Select, Text, Textarea, TextInput } from '@mantine/core';
 import { memo } from 'react';
-import { countChars, plainLength, suggestType } from '../lib/layout';
-import { TYPE_LABEL, type AnswerType, type BoxSize, type Question } from '../lib/types';
+import { countChars, plainLength, suggestType } from '../../lib/layout';
+import { TYPE_LABEL, type AnswerType, type BoxSize, type Question } from '../../types';
 
 const TYPE_OPTIONS = (Object.keys(TYPE_LABEL) as AnswerType[]).map((t) => ({ value: t, label: TYPE_LABEL[t] }));
 

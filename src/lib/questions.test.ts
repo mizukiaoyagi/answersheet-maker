@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyState, initialState, moveQuestion, nextQuestion } from './questions';
-import type { Question } from './types';
+import type { Question } from '../types';
 
 const q = (id: string, sub = ''): Question => ({
   id,

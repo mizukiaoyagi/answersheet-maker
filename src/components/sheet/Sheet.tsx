@@ -1,7 +1,7 @@
 import { memo, useMemo, type CSSProperties } from 'react';
-import { FONT, pageMargins, paperDims } from '../lib/constants';
-import { cellRuns, type Mode, type PageLayout } from '../lib/layout';
-import type { TestMeta } from '../lib/types';
+import { FONT, pageMargins, paperDims } from '../../lib/constants';
+import { cellRuns, type Mode, type PageLayout } from '../../lib/layout';
+import type { TestMeta } from '../../types';
 
 const JUSTIFY = { top: 'flex-start', middle: 'center', bottom: 'flex-end' } as const;
 const JUSTIFY_X = { left: 'flex-start', center: 'center', right: 'flex-end' } as const;

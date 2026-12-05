@@ -1,5 +1,5 @@
-import { suggestType } from './layout';
-import { DEFAULT_META, type AppState, type Question } from './types';
+import { suggestType } from '../lib/layout';
+import { DEFAULT_META, type AppState, type Question } from '../types';
 
 const KEY = 'answersheet-maker:v1';
 

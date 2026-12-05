@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PAPER_SIZES } from './constants';
-import { buildLayout, totalPoints } from './layout';
+import { PAPER_SIZES } from '../lib/constants';
+import { buildLayout, totalPoints } from '../lib/layout';
 import { SAMPLE_LIST, sampleState, type SampleKind } from './sample';
 
 const kinds: SampleKind[] = ['math', 'japanese', 'social', 'kanji'];

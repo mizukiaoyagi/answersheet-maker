@@ -1,8 +1,8 @@
 import { memo } from 'react';
 import { Checkbox, Group, SegmentedControl, Text, TextInput } from '@mantine/core';
-import { HoldNumberInput } from './HoldNumberInput';
-import { PAPER_SIZES, type Orientation, type PaperSize, type Writing } from '../lib/constants';
-import type { TestMeta } from '../lib/types';
+import { HoldNumberInput } from '../common/HoldNumberInput';
+import { PAPER_SIZES, type Orientation, type PaperSize, type Writing } from '../../lib/constants';
+import type { TestMeta } from '../../types';
 
 /** チェックボックスは、塗りつぶさず、枠とチェックだけの控えめな見た目にする */
 const CHECK_PROPS = { variant: 'outline', size: 'sm' } as const;

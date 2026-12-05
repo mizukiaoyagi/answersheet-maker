@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { boxLabel, buildLayout, contentCols, groupLabel, paperCols, toKanjiNumber, totalPoints } from './layout';
-import { sampleState } from './sample';
-import { buildWorkbook } from './excel';
+import { sampleState } from '../state/sample';
+import { buildWorkbook } from './export/excel';
 import { COEF, pageMargins } from './constants';
 
 const overlaps = (a: { r: number; c: number; rs: number; cs: number }, b: typeof a) =>

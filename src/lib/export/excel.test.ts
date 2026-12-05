@@ -1,8 +1,8 @@
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
 import { buildWorkbook } from './excel';
-import { buildLayout } from './layout';
-import { sampleState } from './sample';
+import { buildLayout } from '../layout';
+import { sampleState } from '../../state/sample';
 
 describe('buildWorkbook', () => {
   it('2シート・結合・罫線・印刷設定が入り、読み戻せる', async () => {

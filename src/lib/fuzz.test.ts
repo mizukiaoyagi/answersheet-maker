@@ -1,8 +1,8 @@
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
-import { buildWorkbook } from './excel';
+import { buildWorkbook } from './export/excel';
 import { buildLayout, cellRuns, type LCell } from './layout';
-import { DEFAULT_META, type AnswerType, type Question, type TestMeta } from './types';
+import { DEFAULT_META, type AnswerType, type Question, type TestMeta } from '../types';
 
 /** 再現できる乱数 */
 function rng(seed: number) {

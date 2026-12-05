@@ -1,5 +1,5 @@
 import { newId } from './id';
-import { DEFAULT_META, type AppState, type Question } from './types';
+import { DEFAULT_META, type AppState, type Question } from '../types';
 
 export function emptyState(): AppState {
   return { meta: { ...DEFAULT_META }, questions: [] };

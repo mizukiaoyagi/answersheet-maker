@@ -1,5 +1,5 @@
 import { COEF, COLOR, FONT, pageMargins, paperDims, type Writing } from './constants';
-import type { AnswerType, Question, TestMeta } from './types';
+import type { AnswerType, Question, TestMeta } from '../types';
 
 /** 1pt の長さ mm */
 const PT_MM = 25.4 / 72;
