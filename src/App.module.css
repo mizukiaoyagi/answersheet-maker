@@ -1,0 +1,41 @@
+/* 入力とプレビューの 2 列、その間の分割バー */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--column-gap);
+  padding: var(--page-pad-y) var(--page-pad-x);
+}
+/*
+ * 画面が広いとき（App の split）は、入力とプレビューを左右に並べる（幅は境目をドラッグして変えられる。
+ * 列の幅は App が指定する）。狭いときは、プレビューを右から重ねて出す。
+ */
+.main.split {
+  column-gap: 0;
+  align-items: start;
+}
+.splitter {
+  position: relative;
+  align-self: stretch;
+  cursor: col-resize;
+  touch-action: none;
+}
+.splitter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: var(--c-border);
+  transition: background-color 0.15s;
+}
+.splitter:hover::after,
+.splitter:focus-visible::after {
+  background: var(--c-primary);
+}
+.splitter:focus-visible {
+  outline: none;
+}

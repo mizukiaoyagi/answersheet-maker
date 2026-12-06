@@ -1,0 +1,63 @@
+/* 入力欄のうっすらした文字（例・なし）も、読める濃さにする */
+.mantine-Input-input::placeholder {
+  color: var(--c-subtle);
+}
+
+/*
+ * 画面の文字のルール（用紙のプレビュー .sheet は除く）
+ *  - 本文・ボタン・入力欄: 16px
+ *  - カードの見出し: 18px / 600
+ *  - 表の項目・入力欄の上の項目名・カード内の説明: 14px
+ *  - 太さ: 400 が基本。ボタンと選択タブの中の文字、見出し、項目名、選択中のタブだけ 600
+ */
+.mantine-Button-root,
+.mantine-Button-label,
+.mantine-Input-input,
+.mantine-Select-input,
+.mantine-NumberInput-input,
+.mantine-Textarea-input {
+  font-size: var(--fs-body) !important;
+}
+.app :where(*:not(.sheet):not(.sheet *)) {
+  font-weight: 400 !important;
+}
+.app .mantine-Button-root,
+.app .mantine-Button-label,
+.app .mantine-SegmentedControl-label,
+.app .mantine-Tabs-tab[data-active],
+.app .heading,
+.app .field-label,
+.app .score-total {
+  font-weight: 600 !important;
+}
+.heading {
+  font-size: var(--fs-title) !important;
+  line-height: 1.3;
+}
+.field-label,
+.mantine-SegmentedControl-label {
+  font-size: var(--fs-note) !important;
+}
+/* Mantine の size="xs" などの標準の大きさ（11〜12px）も、上の段階に合わせる */
+.mantine-Button-root[data-size="xs"] .mantine-Button-label,
+.mantine-Badge-label,
+.mantine-Text-root[data-size="xs"] {
+  font-size: var(--fs-note);
+}
+.mantine-InputWrapper-label,
+.mantine-Tabs-tab,
+.mantine-Checkbox-label {
+  font-size: var(--fs-body) !important;
+}
+.app .mantine-InputWrapper-label {
+  font-size: var(--fs-note) !important;
+  font-weight: 600 !important;
+}
+.app .mantine-SegmentedControl-innerLabel,
+.app .mantine-Tabs-tabLabel {
+  font-weight: inherit !important;
+}
+.mantine-Modal-title {
+  font-size: var(--fs-title);
+  font-weight: 600;
+}

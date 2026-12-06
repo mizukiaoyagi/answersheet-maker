@@ -1,0 +1,83 @@
+/* プレビュー欄：上の見出し・拡大縮小・用紙の表示 */
+/*
+ * 画面が広いとき（App の split）は、入力とプレビューを左右に並べる。
+ * 狭いとき（.drawer）は、プレビューを上部バーの下で右から重ねて出す（入力は後ろに残る）。
+ */
+.preview:not(.drawer) {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--page-pad-y));
+  /* 画面の下（余白）まで伸ばす */
+  height: calc(100vh - var(--topbar-h) - var(--page-pad-y) * 2);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.preview:not(.drawer) .previewArea {
+  flex: 1;
+  min-height: 0;
+}
+.preview.drawer {
+  position: fixed;
+  top: var(--topbar-h);
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(780px, 92vw);
+  box-sizing: border-box;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-bg);
+  box-shadow: -6px 0 20px rgba(0, 0, 0, 0.18);
+  animation: drawer-in 0.18s ease-out;
+}
+.preview.drawer .previewArea {
+  flex: 1;
+  min-height: 0;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+/* 閉じているプレビューは隠す（印刷のときは print.css で出す） */
+.preview.hidden {
+  display: none;
+}
+
+/* タブの切り替えと拡大縮小ボタンは、白い帯の上に置く */
+.previewHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px 0 12px;
+  background: #fff;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+}
+.previewHead :global(.mantine-Tabs-list)::before {
+  display: none;
+}
+.zoomControls {
+  padding-bottom: 0;
+  margin-right: 8px;
+}
+.previewArea {
+  /* カードにせず、用紙を背景の上に直接置く */
+  margin-top: 8px;
+  padding: 4px 4px 16px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.scaleWrap {
+  margin: 0 auto;
+}
+.sheetScale {
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+}

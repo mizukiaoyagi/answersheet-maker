@@ -1,0 +1,67 @@
+/* 設問の表 */
+.tableScroll {
+  overflow-x: auto;
+  /* 表の幅に応じて、列の幅を変える（下の @container） */
+  container-type: inline-size;
+}
+/* 列の幅: 狭いときは詰め、広いときは広げる（模範解答の列は、残りの幅をすべて使う） */
+.qTable .colHandle { width: 36px; }
+.qTable .colMajor,
+.qTable .colSub { width: 48px; }
+.qTable .colType { width: 84px; }
+.qTable .colGrid { width: 116px; }
+.qTable .colPoints { width: 60px; }
+.qTable .colDelete { width: 44px; }
+@container (min-width: 820px) {
+  .qTable .colMajor,
+  .qTable .colSub { width: 60px; }
+  .qTable .colType { width: 100px; }
+  .qTable .colGrid { width: 144px; }
+  .qTable .colPoints { width: 72px; }
+  .qTable .colDelete { width: 52px; }
+}
+@container (min-width: 1200px) {
+  .qTable .colMajor,
+  .qTable .colSub { width: 72px; }
+  .qTable .colType { width: 116px; }
+  .qTable .colGrid { width: 176px; }
+  .qTable .colPoints { width: 84px; }
+}
+.qTable {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 620px;
+}
+.qTable th {
+  padding: 4px 1px;
+  white-space: nowrap;
+  font-size: var(--fs-note);
+  font-weight: 600 !important;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-strong);
+}
+.qTable th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.qTable th:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.qTable td {
+  vertical-align: top;
+  padding: 4px;
+}
+/* 見出しの帯と、最初の行の間をあける */
+.qTable tbody tr:first-child td {
+  padding-top: 14px;
+}
+/* 「削除」の見出しと削除ボタンは、列の真ん中にそろえる */
+.qTable th:last-child,
+.qTable td:last-child {
+  text-align: center;
+}
+
+/* 表の上の操作ボタンは、14px にする */
+.tableActions :global(.mantine-Button-root),
+.tableActions :global(.mantine-Button-label) {
+  font-size: var(--fs-note) !important;
+}
