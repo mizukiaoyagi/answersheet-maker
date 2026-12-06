@@ -1,5 +1,5 @@
 import '@mantine/core/styles.css';
-import './styles/app.css';
+import './styles/index.css';
 import './styles/print.css';
 import { MantineProvider, createTheme, type MantineColorsTuple } from '@mantine/core';
 import { StrictMode } from 'react';

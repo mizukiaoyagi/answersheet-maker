@@ -1,0 +1,39 @@
+/* 色・文字の大きさ・余白の変数 */
+body {
+  margin: 0;
+  background: var(--c-bg);
+}
+
+:root {
+  /* 配色 */
+  --c-primary: #2563A8;
+  --c-primary-strong: #1D4D83;
+  --c-primary-soft: #EEF3F8;
+  --c-primary-soft-strong: #DCE6F1;
+  --c-bg: #f4f5f5;
+  --c-border: #C2D3E7;
+  --c-muted: #6b7571;
+  /* アイコンや「削除」など、普段は目立たせない部品の色 */
+  --c-subtle: #868e96;
+  --c-danger: #e03131;
+  --c-danger-soft: #ffe3e3;
+
+  /* 文字の大きさ（4段階） */
+  --fs-title: 18px;
+  --fs-sub: 18px;
+  --fs-body: 16px;
+  --fs-note: 14px;
+
+  /* 上部バーの高さ（上下の余白20px × 2 + ボタンの高さ36px + 下の線1px） */
+  --topbar-h: 77px;
+  /* 画面の端から内容までの余白（上部バーの左右の余白40pxにそろえる） */
+  --page-pad-x: 16px;
+  --page-pad-y: 16px;
+  --column-gap: 16px;
+}
+@media (min-width: 900px) {
+  :root {
+    --page-pad-x: 40px;
+    --page-pad-y: 40px;
+  }
+}

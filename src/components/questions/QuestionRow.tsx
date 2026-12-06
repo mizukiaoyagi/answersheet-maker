@@ -2,6 +2,7 @@ import { ActionIcon, Button, Checkbox, Group, NumberInput, Select, Text, Textare
 import { memo } from 'react';
 import { countChars, plainLength, suggestType } from '../../lib/layout';
 import { TYPE_LABEL, type AnswerType, type BoxSize, type Question } from '../../types';
+import styles from './QuestionRow.module.css';
 
 const TYPE_OPTIONS = (Object.keys(TYPE_LABEL) as AnswerType[]).map((t) => ({ value: t, label: TYPE_LABEL[t] }));
 
@@ -43,13 +44,20 @@ export const QuestionRow = memo(function QuestionRow({
   const setSize = (size: BoxSize | undefined) => onUpdate(q.id, { size });
   // 大きさを指定したマス目は、模範解答が入りきらないことがある（指定しないときは、答えの字数ぶん作る）
   const overflow = !!q.grid && !!q.size && plainLength(q.answer) > q.size.w * q.size.rows;
-  const className = `q-row${dragging ? ' dragging' : ''}${dropPosition ? ` drop-${dropPosition}` : ''}`;
+  const className = [
+    styles.qRow,
+    dragging && styles.dragging,
+    dropPosition === 'before' && styles.dropBefore,
+    dropPosition === 'after' && styles.dropAfter,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <tr data-qid={q.id} className={className} onDragOver={(e) => onDragOver(e, q.id)} onDrop={onDrop}>
       <td>
         <div
-          className="drag-handle"
+          className={styles.dragHandle}
           draggable
           role="img"
           aria-label={`${no}をドラッグして並べ替え`}
@@ -170,7 +178,7 @@ export const QuestionRow = memo(function QuestionRow({
         <ActionIcon
           variant="subtle"
           color="gray"
-          className="row-delete"
+          className={styles.rowDelete}
           size="lg"
           aria-label={`${no}を削除`}
           onClick={(e) => onRemove(q.id, e.currentTarget)}

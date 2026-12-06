@@ -7,12 +7,8 @@
   .no-print {
     display: none !important;
   }
-  .app,
-  .main,
-  .preview,
-  .preview-area,
-  .scale-wrap,
-  .sheet-scale {
+  /* 画面の枠・プレビュー・拡大縮小の枠（data-print-flat を付けた要素） */
+  [data-print-flat] {
     display: block !important;
     position: static !important;
     margin: 0 !important;

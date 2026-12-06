@@ -5,6 +5,7 @@ import { paperDims } from '../lib/constants';
 import { buildLayout, type Mode } from '../lib/layout';
 import type { Question, TestMeta } from '../types';
 import { Sheet } from './sheet/Sheet';
+import styles from './Preview.module.css';
 
 const MM_TO_PX = 96 / 25.4;
 /** 用紙と用紙の間隔（表示上） */
@@ -56,16 +57,19 @@ export function Preview({ meta: liveMeta, questions: liveQuestions, mode, onMode
   const pages = layout.pages.length;
 
   return (
-    <section className={`preview${drawer ? ' drawer' : ''}${hidden ? ' is-hidden' : ''}`}>
+    <section
+      className={`${styles.preview}${drawer ? ` ${styles.drawer}` : ''}${hidden ? ` ${styles.hidden}` : ''}`}
+      data-print-flat
+    >
       <div className="no-print">
-        <div className="preview-head">
+        <div className={styles.previewHead}>
           <Tabs value={mode} onChange={(v) => v && onModeChange(v as Mode)} style={{ flex: 1 }}>
             <Tabs.List>
               <Tabs.Tab value="sheet">解答用紙</Tabs.Tab>
               <Tabs.Tab value="model">模範解答</Tabs.Tab>
             </Tabs.List>
           </Tabs>
-          <Group gap={4} wrap="nowrap" className="zoom-controls">
+          <Group gap={4} wrap="nowrap" className={styles.zoomControls}>
             <ActionIcon
               variant="default"
               aria-label="縮小"
@@ -111,14 +115,15 @@ export function Preview({ meta: liveMeta, questions: liveQuestions, mode, onMode
           </Alert>
         )}
       </div>
-      <div className="preview-area">
+      <div className={styles.previewArea} data-print-flat>
         {/* 幅を測る要素は、余白（padding）のない内側に付ける */}
         <div ref={ref}>
           <div
-            className="scale-wrap"
+            className={styles.scaleWrap}
+            data-print-flat
             style={{ width: pxW * scale, height: (pxH * pages + PAGE_GAP_PX * (pages - 1)) * scale }}
           >
-            <div className="sheet-scale" style={{ transform: `scale(${scale})`, gap: PAGE_GAP_PX }}>
+            <div className={styles.sheetScale} data-print-flat style={{ transform: `scale(${scale})`, gap: PAGE_GAP_PX }}>
               {layout.pages.map((page, i) => (
                 <Sheet key={i} page={page} meta={meta} mode={mode} />
               ))}

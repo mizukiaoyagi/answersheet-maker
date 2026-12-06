@@ -1,5 +1,6 @@
 import { NumberInput, UnstyledButton } from '@mantine/core';
 import { useEffect, useRef } from 'react';
+import styles from './HoldNumberInput.module.css';
 
 /** 押し始めてから、繰り返しが始まるまでの時間 */
 const HOLD_DELAY_MS = 400;
@@ -61,7 +62,7 @@ export function HoldNumberInput({ label, value, onChange, min = 0, max = Number.
   const spinner = (dir: 1 | -1, text: string, name: string) => (
     <UnstyledButton
       aria-label={name}
-      className="hold-spin"
+      className={styles.spin}
       tabIndex={-1}
       onPointerDown={(e) => {
         e.preventDefault();
@@ -88,7 +89,7 @@ export function HoldNumberInput({ label, value, onChange, min = 0, max = Number.
       onChange={(v) => onChange(typeof v === 'number' ? v : 0)}
       rightSectionWidth={36}
       rightSection={
-        <div className="hold-spinner">
+        <div className={styles.spinner}>
           {spinner(1, '▲', `${label}を増やす（押し続けると速くなります）`)}
           {spinner(-1, '▼', `${label}を減らす（押し続けると速くなります）`)}
         </div>

@@ -4,6 +4,7 @@ import { totalPoints } from '../../lib/layout';
 import { SAMPLE_LIST, type SampleKind } from '../../state/sample';
 import type { Question } from '../../types';
 import { QuestionRow } from './QuestionRow';
+import styles from './QuestionTable.module.css';
 
 /** 矢印キーで行き来する欄（QuestionRow の data-nav と同じ名前）。左右はこの順に動く */
 const NAV_COLS = ['major', 'sub', 'type', 'answer', 'w', 'rows', 'points'];
@@ -204,7 +205,7 @@ export function QuestionTable({
     <div className="panel">
       <Group justify="space-between" mb="xs">
         <Text className="heading">設問</Text>
-        <Group gap="xs" className="table-actions">
+        <Group gap="xs" className={styles.tableActions}>
           <Menu position="bottom-end" withinPortal>
             <Menu.Target>
               <Button size="xs" variant="default">
@@ -225,17 +226,17 @@ export function QuestionTable({
         </Group>
       </Group>
 
-      <div className="table-scroll">
-        <table className="q-table">
+      <div className={styles.tableScroll}>
+        <table className={styles.qTable}>
           <colgroup>
-            <col className="col-handle" />
-            <col className="col-major" />
-            <col className="col-sub" />
-            <col className="col-type" />
+            <col className={styles.colHandle} />
+            <col className={styles.colMajor} />
+            <col className={styles.colSub} />
+            <col className={styles.colType} />
             <col />
-            <col className="col-grid" />
-            <col className="col-points" />
-            <col className="col-delete" />
+            <col className={styles.colGrid} />
+            <col className={styles.colPoints} />
+            <col className={styles.colDelete} />
           </colgroup>
           <thead>
             <tr>

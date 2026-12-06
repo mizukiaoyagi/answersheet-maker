@@ -1,0 +1,10 @@
+/*
+ * 画面全体で共通のスタイル。部品ごとのスタイルは、それぞれの .module.css にある。
+ * 用紙は sheet.css、印刷用は print.css。
+ * 読み込む順番で上書きされるルールがあるので、並びは変えない。
+ */
+@import './tokens.css';
+@import './shared.css';
+@import './typography.css';
+@import './buttons.css';
+@import './sheet.css';

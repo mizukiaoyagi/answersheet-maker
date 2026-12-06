@@ -1,0 +1,27 @@
+/*
+ * ボタンの大きさは高さではなく padding で決める（文字の大きさ＋上下の padding が高さになる）
+ *   標準  : 上下 8px / 左右 18px（16px の文字で高さ約 36px）
+ *   小    : 上下 6px / 左右 14px（size="xs"。14px の文字で高さ約 30px）
+ *   極小  : 上下 3px / 左右 10px（size="compact-*"。14px の文字で高さ約 24px）
+ */
+.app .mantine-Button-root {
+  height: auto !important;
+  min-height: 0 !important;
+  line-height: 1.25 !important;
+  padding: 8px 18px !important;
+}
+.app .mantine-Button-root[data-size="xs"] {
+  padding: 6px 14px !important;
+}
+.app .mantine-Button-root[data-size^="compact"] {
+  padding: 3px 10px !important;
+}
+.app .mantine-Button-inner,
+.app .mantine-Button-label {
+  height: auto !important;
+  line-height: inherit !important;
+}
+/* チェックボックスと文字の間隔 */
+.app .mantine-Checkbox-label {
+  padding-inline-start: 8px !important;
+}

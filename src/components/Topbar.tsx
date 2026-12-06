@@ -5,6 +5,7 @@ import { downloadXlsx } from '../lib/export/excel';
 import type { Mode } from '../lib/layout';
 import { downloadPdf } from '../lib/export/pdfExport';
 import type { Question, TestMeta } from '../types';
+import styles from './Topbar.module.css';
 
 /** 上部バー: ツール名、Excel 保存、PDF 保存、印刷 */
 export function Topbar({
@@ -54,7 +55,7 @@ export function Topbar({
   };
 
   return (
-    <header className={`topbar no-print${scrolled ? ' scrolled' : ''}`}>
+    <header className={`${styles.topbar} no-print${scrolled ? ` ${styles.scrolled}` : ''}`}>
       <h1>解答用紙メーカー</h1>
       <DataNotice />
       <Group gap="xs" ml="auto">

@@ -9,6 +9,7 @@ import { useAppState } from './state/useAppState';
 import { paperDims } from './lib/constants';
 import type { Mode } from './lib/layout';
 import { loadPaneLayout, RATIO_MAX, RATIO_MIN, savePaneLayout } from './state/storage';
+import styles from './App.module.css';
 
 /**
  * 入力とプレビューを左右に並べられる、画面の幅（px）。パソコンの画面ならふつうは並ぶ。
@@ -79,7 +80,7 @@ export function App() {
   const showSplit = split && openSplit;
 
   return (
-    <div className="app">
+    <div className="app" data-print-flat>
       {/* 印刷時の用紙サイズと向き */}
       <style>{`@page { size: ${paper.w}mm ${paper.h}mm; margin: 0; }`}</style>
 
@@ -87,7 +88,8 @@ export function App() {
 
       <div
         ref={mainRef}
-        className={`main${split ? ' split' : ''}`}
+        className={`${styles.main}${split ? ` ${styles.split}` : ''}`}
+        data-print-flat
         style={
           split
             ? {
@@ -118,7 +120,7 @@ export function App() {
 
         {showSplit && (
           <div
-            className="splitter no-print"
+            className={`${styles.splitter} no-print`}
             role="separator"
             aria-orientation="vertical"
             aria-label="入力とプレビューの幅（左右の矢印キーで動かせます。ダブルクリックで元に戻します）"

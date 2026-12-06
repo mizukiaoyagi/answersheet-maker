@@ -1,0 +1,24 @@
+/* 画面の上のバー */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 20px 40px;
+  background: #fff;
+  border-bottom: 1px solid var(--c-border);
+  transition: background-color 0.2s;
+}
+/* スクロールしたときは、背景を80%の濃さにして、下の内容がうっすら透けて見えるようにする（ぼかしはかけない） */
+.topbar.scrolled {
+  background: rgba(255, 255, 255, 0.8);
+}
+.topbar h1 {
+  margin: 0;
+  font-weight: 600 !important;
+  font-size: var(--fs-title);
+  flex: 0 1 auto;
+}
